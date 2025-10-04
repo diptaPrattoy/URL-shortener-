@@ -1,6 +1,11 @@
 import shortid from "shortid";
 import { urlModel } from "../models/url.models.js";
 
+const DATA = async function allData() {
+  const data = await urlModel.find({});
+  return data;
+};
+
 async function haldleUrlShortener(req, res) {
   let originalUrl = req.body.url;
 
@@ -13,8 +18,11 @@ async function haldleUrlShortener(req, res) {
     originalId: originalUrl,
     visitHistory: [],
   });
+  const data = await urlModel.find({});
 
-  res.status(201).json(insertedData);
+  // res.status(201).json(insertedData);
+  // res.render("index", { id: insertedData.shortId, data: data, count: 0 });
+  res.redirect("/");
 }
 
 async function handleShortUrlVisit(req, res) {
@@ -31,7 +39,7 @@ async function handleShortUrlVisit(req, res) {
     }
   );
 
-  res.redirect(foundedUrl.originalId);
+  await res.redirect(foundedUrl.originalId);
 }
 
 async function handleUrlAnalytics(req, res) {
@@ -45,4 +53,18 @@ async function handleUrlAnalytics(req, res) {
   });
 }
 
-export { haldleUrlShortener, handleShortUrlVisit, handleUrlAnalytics };
+async function handleHomePage(req, res) {
+  const data = await urlModel.find({});
+  res.render("index", {
+    data: data,
+    count: 0,
+    id: data[data.length - 1].shortId,
+  });
+}
+
+export {
+  haldleUrlShortener,
+  handleShortUrlVisit,
+  handleUrlAnalytics,
+  handleHomePage,
+};

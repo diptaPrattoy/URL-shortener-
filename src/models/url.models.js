@@ -10,11 +10,12 @@ const urlSchema = new mongoose.Schema(
     originalId: {
       type: String,
       required: true,
+      unique: true,
     },
     visitHistory: [
       {
         timeOfVisit: {
-          type: Number,
+          type: Number, 
         },
       },
     ],
