@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Shortener</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+
+</head>
+<style>
+    /* Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background: #f0f2f5;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 50px 20px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 2.5rem;
+        color: #1a73e8;
+    }
+
+    form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        width: 100%;
+        max-width: 600px;
+    }
+
+    input[type="text"] {
+        flex: 1;
+        padding: 12px 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s;
+    }
+
+    input[type="text"]:focus {
+        outline: none;
+        border-color: #1a73e8;
+        box-shadow: 0 0 8px rgba(26, 115, 232, 0.3);
+    }
+
+    input[type="submit"] {
+        padding: 12px 20px;
+        background-color: #1a73e8;
+        color: white;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #155ab6;
+    }
+
+    h3 {
+        margin-bottom: 20px;
+        background-color: #dff0d8;
+        color: #3c763d;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        width: fit-content;
+    }
+
+    table {
+        width: 100%;
+        max-width: 900px;
+        border-collapse: collapse;
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    th,
+    td {
+        padding: 12px 15px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #1a73e8;
+        color: white;
+        font-weight: 500;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    tr:hover {
+        background-color: #e6f0ff;
+    }
+
+    @media (max-width: 768px) {
+        form {
+            flex-direction: column;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+        }
+
+        table,
+        th,
+        td {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<body>
+    <h1>Your URL Shortener</h1>
+
+    <form action="/" method="post">
+        <input type="text" name="url" placeholder="Enter your URL" required>
+        <input type="submit" value="Shorten">
+    </form>
+
+    <% if (id) { %>
+        <h3>Your short URL is <a href="http://localhost:4000/visit/<%= id %>">http://localhost:4000/visit/<%= id %></a>
+        </h3>
+        <% } %>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Short Id</th>
+                        <th>Original URL</th>
+                        <th>Clicks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.forEach(element=> { %>
+                        <tr>
+                            <td>
+                                <%= ++count %>
+                            </td>
+                            <td>
+                                <%= element.shortId %>
+                            </td>
+                            <td><a href="<%= element.originalId %>" target="_blank">
+                                    <%= element.originalId %>
+                                </a></td>
+                            <td>
+                                <%= element.visitHistory.length %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+
+</body>
+
+</html>
